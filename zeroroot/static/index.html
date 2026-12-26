@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>ZeroRoot</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main id="login" class="panel">
+    <h1>ZeroRoot</h1>
+    <form id="login-form">
+      <label>Your device name
+        <input id="name" maxlength="40" autocomplete="off" placeholder="e.g. Alex's iPhone">
+      </label>
+      <label>Password shown on the host
+        <input id="password" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+      </label>
+      <button id="connect" type="submit">Connect</button>
+    </form>
+    <p id="login-status" role="status"></p>
+  </main>
+
+  <main id="viewer" hidden>
+    <div id="toolbar">
+      <button id="btn-keyboard" type="button" title="Show the on-screen keyboard">Keyboard</button>
+      <button id="btn-right" type="button" aria-pressed="false" title="Make the next tap a right-click">Right-click</button>
+      <select id="combo" aria-label="Send a shortcut">
+        <option value="">Shortcuts…</option>
+        <option value="meta+Tab">⌘ Tab (switch app)</option>
+        <option value="meta+Space">⌘ Space (Spotlight)</option>
+        <option value="meta+KeyW">⌘ W (close window)</option>
+        <option value="meta+KeyQ">⌘ Q (quit app)</option>
+        <option value="ctrl+ArrowUp">⌃ ↑ (Mission Control)</option>
+        <option value="Escape">Esc</option>
+      </select>
+      <label class="check" title="Send Ctrl as Command, useful from Windows or Linux"><input id="swap" type="checkbox"> Ctrl→⌘</label>
+      <form id="text-form">
+        <input id="text" placeholder="Type text to send" autocomplete="off">
+        <button type="submit">Send</button>
+      </form>
+      <button id="btn-disconnect" type="button">Disconnect</button>
+    </div>
+    <p id="notice" role="alert" hidden></p>
+    <div id="stage">
+      <img id="screen" alt="Remote screen" draggable="false">
+    </div>
+    <textarea id="kbd" aria-label="On-screen keyboard input" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
